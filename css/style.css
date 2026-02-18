@@ -1,0 +1,474 @@
+/* Reset */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#F9FAFB;color:#0F172A;line-height:1.6;}
+a{text-decoration:none;color:inherit;}
+/* Navbar بني اللون */
+.navbar {
+  width: 100%;
+  background-color: #6b3e26; /* بني دافئ */
+  padding: 15px 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  position: relative; /* ليس ثابت حتى لا يغطي Hero */
+  z-index: 10;
+}
+
+/* حاوية Navbar */
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* اللوجو */
+.logo {
+  height: 40px;
+}
+
+/* روابط Navbar */
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: bold;
+}
+
+/* زر التبرع */
+.donate-btn {
+  background-color: #ff5000;
+  padding: 8px 20px;
+  border-radius: 8px;
+  color: white;
+}
+
+/* Hover effect */
+.navbar a:hover,
+.donate-btn:hover {
+  opacity: 0.8;
+}
+/* Hero Section كامل الشاشة */
+.hero {
+  position: relative;
+  width: 100vw;
+  height: 100vh;  /* كامل ارتفاع الشاشة */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  min-width: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;  /* يغطي كامل Hero */
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+  max-width: 900px;
+  padding: 30px 40px;
+  background: rgba(139,69,19,0.4); /* بني شفاف خفيف */
+  border-radius: 25px;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+}
+
+.hero-content p {
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  text-shadow: 1.5px 1.5px 5px rgba(0,0,0,0.5);
+}
+
+.hero-content #countdown {
+  font-size: 1.7rem;
+  margin-bottom: 40px;
+  font-weight: bold;
+  color: #eeff00; /* أصفر رمضان */
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+}
+
+.hero-content .cta {
+  display: inline-block;
+  padding: 20px 50px;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, #ffdd00, #ffb700); /* ذهبي متدرج */
+  color: #6b3e26; /* بني داكن */
+  border-radius: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.hero-content .cta:hover {
+  transform: scale(1.1);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+}
+
+
+/* Responsive للهواتف */
+@media (max-width: 768px) {
+  .hero-content {
+    padding: 15px 20px;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .hero-content .cta {
+    font-size: 1rem;
+    padding: 12px 25px;
+  }
+}
+@media (max-width: 768px) {
+  .hero {
+    height: 90vh;      /* 90% من ارتفاع شاشة الهاتف */
+    margin: 0;
+    padding: 0;
+  }
+
+  .hero-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 100%;      /* تغطي كامل Hero */
+    width: auto;
+    min-width: 100%;   /* لتغطية العرض بالكامل */
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 15px 20px;
+    text-align: center;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  .hero-content p {
+    font-size: 1rem;
+  }
+}
+/* About Section */
+.about {
+  background-color: #6b3e26; /* بني مثل Navbar */
+  color: #fff;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.about-content {
+  max-width: 900px;
+  line-height: 1.8;
+  font-size: 1.2rem;
+}
+
+.about h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.about p {
+  margin-bottom: 15px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about {
+    padding: 40px 15px;
+  }
+  
+  .about h2 {
+    font-size: 1.6rem;
+  }
+  
+  .about p {
+    font-size: 1rem;
+  }
+}
+/* ========================
+   Donate Section
+======================== */
+.donate-section {
+    background: #f3efe6; /* بني فاتح رمضاني */
+    padding: 40px 20px;
+    border-radius: 15px;
+    margin: 20px auto;
+    max-width: 1200px;
+}
+
+.donate-section h2 {
+    text-align: center;
+    color: #5a3e2b;
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+/* Global progress */
+.global-progress {
+    margin-bottom: 30px;
+}
+
+.progress-container {
+    background: #ddd;
+    border-radius: 25px;
+    overflow: hidden;
+    height: 30px;
+    margin-top: 5px;
+}
+
+.progress-bar {
+    background: #28a745; /* أخضر */
+    height: 100%;
+    text-align: center;
+    line-height: 30px;
+    color: white;
+    font-weight: bold;
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+/* Grid Share Cards */
+.share-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.share-card {
+    background: #fff9f0;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.share-card h3 {
+    color: #5a3e2b;
+    margin-bottom: 10px;
+}
+
+.share-card p {
+    margin: 5px 0;
+    color: #3c2f25;
+}
+
+.share-card button {
+    background: linear-gradient(90deg, #ffb347, #ffcc33);
+    color: #5a3e2b;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+.share-card button:hover {
+    background: linear-gradient(90deg, #ffcc33, #ffb347);
+}
+/* Modal Overlay */
+.modal {
+    display: none; /* مخفي افتراضياً */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6); /* طبقة شبه شفافة */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Modal Content */
+.modal-content {
+    background: linear-gradient(135deg, #f6e27f, #c47d30);
+    border-radius: 15px;
+    padding: 30px 25px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    color: #3b2f1f;
+    text-align: center;
+    position: relative;
+    font-family: 'Arial', sans-serif;
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Close Button */
+.modal-content .close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: #3b2f1f;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.modal-content .close:hover {
+    transform: rotate(90deg);
+}
+
+/* Modal Title */
+.modal-content h3 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+/* Inputs */
+.modal-content input[type="text"],
+.modal-content input[type="tel"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #b88b4c;
+    font-size: 1em;
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.3s;
+}
+.modal-content input:focus {
+    border-color: #ffb347;
+    box-shadow: 0 0 10px rgba(255,179,71,0.5);
+}
+
+/* Button */
+.modal-content button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #ffb347, #ffcc33);
+    border: none;
+    border-radius: 12px;
+    color: #3b2f1f;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.modal-content button:hover {
+    background: linear-gradient(135deg, #ffcc33, #ffb347);
+    transform: scale(1.05);
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+    from { opacity:0; transform: translateY(-20px); }
+    to { opacity:1; transform: translateY(0); }
+}
+/* Admin Table */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+}
+table th, table td{
+  border:1px solid #ddd;
+  padding:12px;
+  text-align:center;
+}
+table th{
+  background:#FF5C00;
+  color:white;
+}
+table tr:nth-child(even){
+  background:#f9f9f9;
+}
+table button{
+  padding:5px 10px;
+  font-size:14px;
+  border-radius:8px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#FF5C00,#FFB347);
+  color:white;
+  border:none;
+}    
+
+.modal {
+    display: none;
+}
+
+.modal.show {
+    display: flex;
+}
+
+#toast {
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.show-toast {
+    opacity: 1 !important;
+}
+
+
+
+/* Responsive */
+@media(max-width:768px){
+.hero-content h1{font-size:35px;}
+.about{flex-direction:column;}
+}
+
+
+.footer{
+  margin-top: 60px;
+  background: linear-gradient(135deg, #1f1300, #501900);
+}
+
+.footer-bottom{
+  text-align: center;
+  color: white;
+  padding: 20px 10px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+}
+
+/* تأثير Hover احترافي */
+.footer-bottom:hover{
+  opacity: 1;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .footer-bottom{
+    font-size: 14px;
+    padding: 15px 5px;
+  }
+}

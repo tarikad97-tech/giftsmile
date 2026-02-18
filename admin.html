@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الإدارة | أرسم ابتسامة</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<header>
+  <h1>لوحة الإدارة</h1>
+   <a href="index.html">الرئيسية</a>
+
+  <button id="logoutBtn" class="logout-btn">تسجيل الخروج</button>
+ 
+</header>
+
+<section class="tables-section">
+  <h2>التبرعات المعلقة</h2>
+  <table id="pendingTable">
+    <thead>
+      <tr>
+        <th>نوع السهم</th>
+        <th>الاسم</th>
+        <th>الهاتف</th>
+        <th>الإجراءات</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>التبرعات المعتمدة</h2>
+  <table id="approvedTable">
+    <thead>
+      <tr>
+        <th>نوع السهم</th>
+        <th>الاسم</th>
+        <th>الهاتف</th>
+        <th>حذف</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+<!-- Toast -->
+<div id="toast"></div>
+
+<footer class="footer">
+  <div class="footer-container">
+
+   
+
+
+  <!-- Bottom -->
+  <div class="footer-bottom">
+    © 2026 جميع الحقوق محفوظة | حملة أرسم ابتسامة
+  </div>
+</footer>
+
+
+
+<script src="js/admin.js"></script>
+</body>
+</html>   
